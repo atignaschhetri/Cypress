@@ -1,6 +1,6 @@
 describe('Sauce Demo Login Automation', () => {
   beforeEach(() => {
-    // Visit the target sandbox website
+
     cy.visit('https://saucedemo.com');
   });
 
@@ -12,5 +12,12 @@ describe('Sauce Demo Login Automation', () => {
     cy.get('.title').should('have.text', 'Products');
     cy.get('[data-test="add-to-cart-sauce-labs-backpack"]').click();
     cy.get('[data-test="shopping-cart-link"]').click();
+    cy.get('[data-test="checkout"]').click();
+    cy.get('[data-test="firstName"]').type('Sangita');
+    cy.get('[data-test="lastName"]').type('Adhikari');
+    cy.get('[data-test="postalCode"]').type('446600');
+    cy.get('[data-test="continue"]').click();
+    cy.get('[data-test="finish"]').click();
+
   });
 });
